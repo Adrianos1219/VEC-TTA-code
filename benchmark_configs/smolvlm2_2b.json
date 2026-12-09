@@ -1,0 +1,73 @@
+{
+  "model": {
+    "backend": "smolvlm2",
+    "model_path": "${SMOLVLM2_MODEL_PATH}",
+    "precision": "bf16",
+    "seed": 3407,
+    "lora": {
+      "rank": 4,
+      "alpha": 8,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "out_proj"
+      ],
+      "bias": "none"
+    },
+    "qee": {
+      "num_pairs": 5,
+      "question_max_new_tokens": 96,
+      "answer_max_new_tokens": 128,
+      "prior_probe_max_new_tokens": 32,
+      "temperature": 0.7
+    },
+    "iec": {
+      "learning_rate": 0.0001,
+      "step_schedule": "steps",
+      "num_steps": 5,
+      "batch_size": 5,
+      "weight_decay": 0.0,
+      "max_grad_norm": 1.0,
+      "weak_ce_weight": 0.5,
+      "kl_weight": 0.1
+    },
+    "cec": {
+      "learning_rate": 0.0001,
+      "step_schedule": "steps",
+      "num_steps": 5,
+      "batch_size": 5,
+      "weight_decay": 0.0,
+      "max_grad_norm": 1.0
+    },
+    "generation": {
+      "max_new_tokens": 1024
+    }
+  },
+  "n": 1000,
+  "datasets": [
+    {
+      "name": "COCO_VAL",
+      "annotation": "${VECTTA_DATA_ROOT}/COCO_VAL.tsv"
+    },
+    {
+      "name": "AMBER",
+      "annotation": "${VECTTA_DATA_ROOT}/AMBER.tsv"
+    },
+    {
+      "name": "GQA_TestDev_Balanced",
+      "annotation": "${VECTTA_DATA_ROOT}/GQA_TestDev_Balanced.tsv"
+    },
+    {
+      "name": "VizWiz",
+      "annotation": "${VECTTA_DATA_ROOT}/VizWiz.tsv"
+    },
+    {
+      "name": "HallusionBench",
+      "annotation": "${VECTTA_DATA_ROOT}/HallusionBench.tsv"
+    }
+  ],
+  "output_dir": "outputs/smolvlm2_2b"
+}
